@@ -1,0 +1,21 @@
+local player = game:GetService("Players").LocalPlayer
+
+local button = player:WaitForChild("PlayerGui")
+    :WaitForChild("Match")
+    :WaitForChild("TopFrame")
+    :WaitForChild("AutoSkip")
+    :WaitForChild("OnAndOff")
+
+while true do
+    local color = button.BackgroundColor3
+
+    if color.R == 1 and color.G == 0 and color.B == 0 then
+        for _,v in pairs(getconnections(button.Activated)) do
+            v:Fire()
+        end
+
+        task.wait(0.5)
+    end
+
+    task.wait(1)
+end
